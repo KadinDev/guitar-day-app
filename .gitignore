@@ -1,0 +1,13 @@
+node_modules/
+.next/
+.expo/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
+expo-env.d.ts
+*.log
+
+dist-media-check/

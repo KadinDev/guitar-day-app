@@ -1,0 +1,39 @@
+{
+  "expo": {
+    "name": "GuitarDay",
+    "slug": "guitarday",
+    "scheme": "guitarday",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#080D11",
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Allow GuitarDay to record your practice audio.",
+          "enableBackgroundPlayback": false,
+          "enableBackgroundRecording": false
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow GuitarDay to use a photo you choose as your profile picture.",
+          "cameraPermission": false,
+          "microphonePermission": false
+        }
+      ],
+      "expo-font"
+    ],
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "allowBackup": false,
+      "softwareKeyboardLayoutMode": "resize"
+    }
+  }
+}
