@@ -3,7 +3,8 @@
     "name": "GuitarDay",
     "slug": "guitarday",
     "scheme": "guitarday",
-    "version": "0.1.0",
+    "version": "1.0.0",
+    "icon": "./assets/icon.png",
     "orientation": "portrait",
     "userInterfaceStyle": "dark",
     "backgroundColor": "#080D11",
@@ -26,14 +27,45 @@
           "microphonePermission": false
         }
       ],
-      "expo-font"
+      "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#080D11",
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 280,
+          "resizeMode": "contain",
+          "dark": {
+            "backgroundColor": "#080D11",
+            "image": "./assets/splash-icon.png"
+          }
+        }
+      ]
     ],
     "ios": {
       "supportsTablet": true
     },
     "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/android-adaptive-foreground.png",
+        "backgroundColor": "#080D11"
+      },
       "allowBackup": false,
-      "softwareKeyboardLayoutMode": "resize"
-    }
+      "softwareKeyboardLayoutMode": "resize",
+      "permissions": [
+        "android.permission.MODIFY_AUDIO_SETTINGS"
+      ]
+    },
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "67b6a67f-e477-4240-b1c3-6b61a509128f"
+      }
+    },
+    "owner": "devricardo"
   }
 }
