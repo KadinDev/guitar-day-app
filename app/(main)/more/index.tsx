@@ -16,6 +16,8 @@ import { Avatar, Badge, Button, Card, Icon, MenuRow, Screen, StateNotice } from 
 import { Box, Text, theme } from "../../../src/ui/theme";
 
 const billingUrl = "https://guitarday.com.br/login";
+const privacyPolicyUrl = "https://guitarday.com.br/privacy";
+const termsOfServiceUrl = "https://guitarday.com.br/terms";
 
 export default function More() {
   const { session } = useAuth();
@@ -55,10 +57,14 @@ export default function More() {
   }
 
   async function openBilling() {
+    await openExternalUrl(billingUrl, text.more.subscription);
+  }
+
+  async function openExternalUrl(url: string, title: string) {
     try {
-      await Linking.openURL(billingUrl);
+      await Linking.openURL(url);
     } catch {
-      Alert.alert(text.more.subscription, text.common.retry);
+      Alert.alert(title, text.common.retry);
     }
   }
 
@@ -90,8 +96,10 @@ export default function More() {
             <MaterialCommunityIcons name="crown" color={theme.colors.primary} size={31} accessible={false} />
           </Card>
         </Pressable>
-        <DisabledMenuRow label={text.more.privacyPolicy} icon="file-text" />
-        <DisabledMenuRow label={text.more.termsOfService} icon="file-text" />
+        <ExternalMenuRow label={text.more.privacyPolicy} icon="file-text"
+          onPress={() => void openExternalUrl(privacyPolicyUrl, text.more.privacyPolicy)} />
+        <ExternalMenuRow label={text.more.termsOfService} icon="file-text"
+          onPress={() => void openExternalUrl(termsOfServiceUrl, text.more.termsOfService)} />
       </Box>
 
       {error && <AuthFeedback error message={text.more.signOutError} />}
@@ -101,12 +109,16 @@ export default function More() {
   );
 }
 
-function DisabledMenuRow({ label, icon }: { label: string; icon: "users" | "file-text" }) {
+function ExternalMenuRow({ label, icon, onPress }: {
+  label: string;
+  icon: "file-text";
+  onPress: () => void;
+}) {
   return (
-    <Pressable accessibilityRole="button" accessibilityState={{ disabled: true }} disabled>
-      <Card minHeight={52} flexDirection="row" alignItems="center" gap="md" style={{ opacity: 0.72 }}>
-        <Icon icon={icon} color="muted" />
-        <Text flex={1} variant="label" color="muted">{label}</Text>
+    <Pressable accessibilityRole="button" accessibilityLabel={label} onPress={onPress}>
+      <Card minHeight={52} flexDirection="row" alignItems="center" gap="md">
+        <Icon icon={icon} color="text" />
+        <Text flex={1} variant="label">{label}</Text>
         <Icon icon="chevron-right" color="muted" size={18} />
       </Card>
     </Pressable>
