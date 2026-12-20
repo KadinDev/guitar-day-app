@@ -1,5 +1,6 @@
 import type { ComponentProps, ReactNode } from "react";
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet } from "react-native";
+import { useEffect, useState } from "react";
+import { ActivityIndicator, Keyboard, Platform, Pressable, ScrollView, StyleSheet } from "react-native";
 import { SafeAreaView, type Edge } from "react-native-safe-area-context";
 import { useTheme } from "@shopify/restyle";
 import Feather from "@expo/vector-icons/Feather";
@@ -18,11 +19,29 @@ export function Screen({ children, footer, floatingAction, scroll = true, edges 
   children: ReactNode; footer?: ReactNode; floatingAction?: ReactNode; scroll?: boolean; edges?: Edge[];
 }) {
   const { colors } = useTheme<Theme>();
+  const [keyboardHeight, setKeyboardHeight] = useState(0);
+
+  useEffect(() => {
+    if (Platform.OS !== "android") return;
+    const show = Keyboard.addListener("keyboardDidShow", ({ endCoordinates }) => {
+      setKeyboardHeight(endCoordinates.height);
+    });
+    const hide = Keyboard.addListener("keyboardDidHide", () => setKeyboardHeight(0));
+    return () => { show.remove(); hide.remove(); };
+  }, []);
+
+  const scrollBottomPadding = keyboardHeight > 0
+    ? keyboardHeight + 32
+    : floatingAction ? 80 : 32;
+
   return (
     <SafeAreaView edges={edges} style={[styles.fill, { backgroundColor: colors.background }]}>
       {scroll ? (
-        <ScrollView keyboardShouldPersistTaps="handled"
-          contentContainerStyle={[styles.scroll, floatingAction ? styles.scrollWithFloatingAction : undefined]}>
+        <ScrollView
+          keyboardShouldPersistTaps="handled"
+          keyboardDismissMode="none"
+          automaticallyAdjustKeyboardInsets={Platform.OS === "ios"}
+          contentContainerStyle={[styles.scroll, { paddingBottom: scrollBottomPadding }]}>
           <Box padding="lg" gap="lg">{children}</Box>
         </ScrollView>
       ) : <Box flex={1} padding="lg" gap="lg">{children}</Box>}
@@ -180,5 +199,4 @@ export function StateNotice({ title, description, busy = false, action }: {
 const styles = StyleSheet.create({
   fill: { flex: 1 },
   scroll: { flexGrow: 1, paddingBottom: 32 },
-  scrollWithFloatingAction: { paddingBottom: 80 },
 });
